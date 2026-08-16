@@ -1,0 +1,191 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mexo | Cybersecurity Core</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000;
+            color: #0f0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .overlay {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h1.nickname {
+            font-size: clamp(3rem, 10vw, 6rem);
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #0f0;
+            letter-spacing: 10px;
+            animation: pulse 2s infinite;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #0f0; }
+            50% { text-shadow: 0 0 15px #0f0, 0 0 30px #0f0, 0 0 50px #0f0; }
+            100% { text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #0f0; }
+        }
+
+        h2.subtitle {
+            font-size: 1.5rem;
+            color: #0f0;
+            letter-spacing: 4px;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        button.hacker-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #0f0;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button.hacker-btn:hover {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        .terminal-window {
+            width: 80%;
+            max-width: 900px;
+            border: 1px solid #444;
+            background: #050505;
+            position: relative;
+            display: none; /* скрыто по умолчанию */
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            z-index: 3;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .terminal-header {
+            background: #222;
+            color: #0f0;
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #444;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            color: #0f0;
+            position: relative;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            height: 16px;
+            background: #0f0;
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="overlay">
+        <h1 class="nickname">MEXO</h1>
+        <h2 class="subtitle">Cybersecurity Core</h2>
+
+        <div class="nav-container">
+            <button class="hacker-btn" data-content="about">Обо мне</button>
+            <button class="hacker-btn" data-content="projects">Проекты</button>
+            <button class="hacker-btn" data-content="skills">Навыки</button>
+            <button class="hacker-btn" data-content="contacts">Контакты</button>
+        </div>
+
+        <div class="terminal-window" id="terminal">
+            <div class="terminal-header">
+                <span>STATUS: ACTIVE</span>
+                <span>OS: Kali Linux 2024.3 | Build: 7721</span>
+            </div>
+            <div class="terminal-body" id="terminal-output">
+                <!-- Текст будет вставляться через JS -->
+            </div>
+        </div>
+    </div>
+
+<script>
+    // --- Matrix Digital Rain ---
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const katakana =
