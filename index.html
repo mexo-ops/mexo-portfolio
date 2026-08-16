@@ -1,277 +1,531 @@
+
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mexo | Cybersecurity Core</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
         }
 
-        body, html {
+        body {
+            background-color: #050508;
+            color: #e0e0e6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #00ffff;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+            transition: width 0.1s, height 0.1s, background-color 0.1s;
+            box-shadow: 0 0 8px #00ffff;
+        }
+
+        #custom-cursor-dot {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background-color: #ff007f;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            box-shadow: 0 0 5px #ff007f;
+        }
+
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            overflow: hidden;
-            background-color: #000;
-            font-family: 'Courier New', Courier, monospace;
-            color: #0f0;
+            background-color: #050508;
+            background-image: url('https://githubusercontent.com');
+            background-position: left bottom;
+            background-repeat: no-repeat;
+            background-size: contain;
+            z-index: -3;
+            animation: characterBreathing 6s ease-in-out infinite alternate;
         }
 
-        canvas {
+        .cyber-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.3) 50%);
+            background-size: 100% 4px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(10, 10, 12, 0.7);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: none;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .sound-toggle:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 15px #00ffff;
+        }
+
+        .wrapper {
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 40px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            padding-right: 40px;
+            height: 100%;
+            text-align: right;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: #fff;
+            position: relative;
+            text-shadow: 0 0 10px #ff007f, 0 0 30px #ff007f;
+        }
+
+        .hero-title:hover {
+            animation: glitch 0.3s linear infinite;
+        }
+
+        .hero-title::before, .hero-title::after {
+            content: 'mexo';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            background: transparent;
+            display: none;
         }
 
-        .main-wrapper {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 2;
+        .hero-title:hover::before {
+            display: block;
+            left: 2px;
+            text-shadow: -2px 0 #ff007f;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .hero-title:hover::after {
+            display: block;
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(85px, 450px, 140px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #00ffff;
+            margin-top: 5px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .right-panel {
+            height: 85vh;
+            overflow-y: auto;
+            padding-right: 15px;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            width: 90%;
-            max-width: 650px;
+            gap: 25px;
         }
 
-        .nickname {
-            font-size: 5rem;
-            font-weight: bold;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 0.5rem;
-            text-shadow: 0 0 5px #fff, 0 0 10px #0f0, 0 0 20px #0f0;
-            animation: pulse 2s infinite alternate;
+        .right-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+        .right-panel::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .right-panel::-webkit-scrollbar-thumb {
+            background: #ff007f;
+            border-radius: 2px;
         }
 
-        .subtitle {
-            color: #0f0;
-            font-size: 1.2rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
+        section {
+            padding: 25px;
+            background: rgba(10, 10, 15, 0.8);
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            border-radius: 8px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+            transition: border-color 0.3s;
+        }
+
+        section:hover {
+            border-color: rgba(0, 255, 255, 0.4);
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #00ffff;
             margin-bottom: 15px;
-            opacity: 0.8;
-            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+            border-bottom: 1px solid #ff007f;
+            padding-bottom: 5px;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
         }
 
-        .nav-menu {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .nav-btn {
-            background: rgba(0, 20, 0, 0.7);
-            color: #0f0;
-            border: 1px solid #0f0;
-            padding: 12px 24px;
-            font-family: 'Courier New', Courier, monospace;
+        p {
             font-size: 0.95rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
-        }
-
-        .nav-btn:hover {
-            background: #0f0;
-            color: #000;
-            box-shadow: 0 0 20px #0f0;
-            transform: translateY(-2px);
+            line-height: 1.6;
+            color: #ccc;
         }
 
         .terminal-box {
-            width: 100%;
-            background: rgba(0, 5, 0, 0.9);
-            border: 1px solid #0f0;
-            border-radius: 4px;
-            padding: 20px;
-            box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
-            display: none;
+            background: #020204;
+            border: 1px solid #ff007f;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            margin-top: 15px;
+            box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.2);
         }
 
         .terminal-header {
             display: flex;
-            justify-content: space-between;
-            border-bottom: 1px dashed #0f0;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-            font-size: 0.8rem;
-            opacity: 0.7;
+            gap: 6px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
         }
 
-        .terminal-content {
-            font-size: 1rem;
-            line-height: 1.5;
-            white-space: pre-line;
-            min-height: 100px;
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .r { background: #ff5f56; }
+        .y { background: #ffbd2e; }
+        .g { background: #27c93f; }
+
+        .terminal-body {
+            font-size: 0.85rem;
+            color: #00ffff;
+            line-height: 1.4;
         }
 
-        /* Стилизация активных ссылок в терминале */
-        .terminal-content a {
-            color: #fff;
-            text-decoration: underline;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .terminal-content a:hover {
-            color: #0f0;
-            text-shadow: 0 0 5px #0f0;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 8px;
-            height: 15px;
-            background-color: #0f0;
-            margin-left: 4px;
+        .cursor-line::after {
+            content: '█';
             animation: blink 0.8s infinite;
-            vertical-align: middle;
+            color: #ff007f;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); text-shadow: 0 0 5px #fff, 0 0 10px #0f0; }
-            100% { transform: scale(1.02); text-shadow: 0 0 8px #fff, 0 0 20px #0f0, 0 0 35px #0f0; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 1; }
-        }
-    </style>
-</head>
-<body>
-
-    <canvas id="matrix"></canvas>
-
-    <div class="main-wrapper">
-        <div class="nickname">mexo</div>
-        <div class="subtitle">Cybersecurity Core</div>
-
-        <div class="nav-menu">
-            <button class="nav-btn" onclick="typeWriter('about')">Обо мне</button>
-            <button class="nav-btn" onclick="typeWriter('projects')">Проекты</button>
-            <button class="nav-btn" onclick="typeWriter('skills')">Навыки</button>
-            <button class="nav-btn" onclick="typeWriter('contacts')">Контакты</button>
-        </div>
-
-        <div class="terminal-box" id="terminal">
-            <div class="terminal-header">
-                <span id="terminal-title">status: ready</span>
-                <span>mexo_os v1.0.7</span>
-            </div>
-            <div class="terminal-content"><span id="content"></span><span class="cursor" id="cursor"></span></div>
-        </div>
-    </div>
-
-    <script>
-        const canvas = document.getElementById('matrix');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        const katakana = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const alphabet = katakana.split('');
-        const fontSize = 16;
-        let columns = canvas.width / fontSize;
-        const rainDrops = [];
-
-        for (let x = 0; x < columns; x++) {
-            rainDrops[x] = Math.random() * -100;
+        .skill-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
         }
 
-        function draw() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < rainDrops.length; i++) {
-                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
-                const x = i * fontSize;
-                const y = rainDrops[i] * fontSize;
-
-                if (Math.random() > 0.98) {
-                    ctx.fillStyle = '#fff';
-                } else {
-                    ctx.fillStyle = '#0F0';
-                }
-
-                ctx.fillText(text, x, y);
-
-                if (y > canvas.height && Math.random() > 0.975) {
-                    rainDrops[i] = 0;
-                }
-                rainDrops[i]++;
-            }
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: #ff007f;
+            box-shadow: 0 4px 12px rgba(255, 0, 127, 0.2);
         }
-        setInterval(draw, 33);
 
-        const data = {
-            about: `[+] Инициализация модуля: ОБО МНЕ\n\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
-            projects: `[+] Просмотр директории: /projects\n\n> Разбор комнат на платформах Hack The Box & TryHackMe.\n> Разработка скриптов автоматизации для сканирования портов.\n> Проведение учебных тестов на проникновение (Pentest).`,
-            skills: `[+] Сканирование навыков:\n\n- Тестирование Web-приложений (OWASP Top 10)\n- Сетевая безопасность и анализ трафика (Wireshark)\n- Работа с Linux системами (Kali Linux, Parrot)\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
-            // Здесь мы используем HTML-теги для создания настоящих ссылок
-            contacts: `[+] Канал связи открыт:\n\nTelegram: <a href="https://t.me" target="_blank">@shumator</a>\nGitHub: <a href="https://mexo-ops:github.com" target="_blank">://github.com</a>\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
-        };
-
-        let timer = null;
-
-        function typeWriter(key) {
-            if (timer) clearInterval(timer);
-
-            const terminal = document.getElementById('terminal');
-            const title = document.getElementById('terminal-title');
-            const content = document.getElementById('content');
-            const cursor = document.getElementById('cursor');
-
-            terminal.style.display = 'block';
-            cursor.style.display = 'inline-block';
-            title.innerText = `status: outputting_data...`;
-            
-            const fullText = data[key];
-            content.innerHTML = ''; // Очищаем через innerHTML для поддержки тегов
-            
-            let index = 0;
-            let currentHTML = '';
-
-            timer = setInterval(() => {
-                if (index < fullText.length) {
-                    // Если встречаем тег ссылки, печатаем его целиком сразу, чтобы не ломать верстку в процессе
-                    if (fullText.charAt(index) === '<') {
-                        let tagEnd = fullText.indexOf('>', index);
-                        if (tagEnd !== -1) {
-                            currentHTML += fullText.substring(index, tagEnd + 1);
-                            index = tagEnd + 1;
-                            return;
-                        }
-                    }
-                    
-                    currentHTML += fullText.charAt(index);
-                    content.innerHTML = currentHTML;
-                    index++;
-                } else {
-                    clearInterval(timer);
-                    title.innerText = `status: done`;
-                }
-            }, 15);
+        .skill-card i {
+            font-size: 1.8rem;
+            color: #ff007f;
+            margin-bottom: 8px;
         }
-    </script>
-</body>
-</html>
+
+        .skill-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .skill-card p {
+            font-size: 0.85rem;
+        }
+
+        .project-item {
+            background: rgba(255, 255, 255, 0.01);
+            border-left: 3px solid #00ffff;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .project-item h3 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .project-item p {
+            font-size: 0.85rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            background: transparent;
+            border: 1px solid #00ffff;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: none;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 12px #00ffff;
+        }
+
+        .click-spark {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ffff;
+            box-shadow: 0 0 8px #00ffff, 0 0 20px #ff007f;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(1);
+            animation: fadeOut 0.5s forwards ease-out;
+            z-index: 9999;
+        }
+
+        @keyframes characterBreathing {
+
+0% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 5px rgba(0,255,255,0.1)); }
+50% { transform: scale(1.015) translateY(-4px); filter: drop-shadow(0 0 15px rgba(255,0,127,0.2)); }
+100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 5px rgba(0,255,255,0.1)); }
+}
+@keyframes blink {
+50% { opacity: 0; }
+}
+@keyframes fadeOut {
+to { opacity: 0; transform: translate(-50%, -50%) scale(3); }
+}
+@keyframes glitch {
+0% { text-shadow: 2px -2px #ff007f, -2px 2px #00ffff; transform: translate(0); }
+20% { text-shadow: -2px 2px #ff007f, 2px -2px #00ffff; transform: translate(-2px, 2px); }
+40% { text-shadow: 2px 2px #ff007f, -2px -2px #00ffff; transform: translate(2px, -2px); }
+60% { text-shadow: -2px -2px #ff007f, 2px 2px #00ffff; transform: translate(-1px, 1px); }
+80% { text-shadow: 2px -1px #ff007f, -1px 2px #00ffff; transform: translate(1px, -1px); }
+100% { text-shadow: 2px -2px #ff007f, -2px 2px #00ffff; transform: translate(0); }
+}
+@media (max-width: 900px) {
+body { cursor: auto; }
+#custom-cursor, #custom-cursor-dot { display: none; }
+.bg-container { background-position: center; opacity: 0.25; background-size: cover; }
+.wrapper { grid-template-columns: 1fr; padding: 20px; }
+.left-panel { align-items: center; text-align: center; height: auto; padding-right: 0; margin-top: 40px; }
+.hero-title { font-size: 3.8rem; }
+.right-panel { height: auto; overflow-y: visible; }
+.contact-btn { cursor: auto; }
+}
+
+
+
+mexo
+cybersecurity core
+const cursor = document.getElementById('custom-cursor');
+const cursorDot = document.getElementById('custom-cursor-dot');
+document.addEventListener('mousemove', (e) => {
+cursor.style.left = e.clientX + 'px';
+cursor.style.top = e.clientY + 'px';
+cursorDot.style.left = e.clientX + 'px';
+cursorDot.style.top = e.clientY + 'px';
+});
+const interactiveElements = document.querySelectorAll('.contact-btn, .sound-toggle, h1, section');
+interactiveElements.forEach(elem => {
+elem.addEventListener('mouseenter', () => {
+cursor.style.width = '24px';
+cursor.style.height = '24px';
+cursor.style.backgroundColor = 'rgba(0, 255, 255, 0.1)';
+});
+elem.addEventListener('mouseleave', () => {
+cursor.style.width = '12px';
+cursor.style.height = '12px';
+cursor.style.backgroundColor = 'transparent';
+});
+});
+let soundEnabled = false;
+const soundBtn = document.getElementById('soundBtn');
+const soundIcon = document.getElementById('sound-icon');
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+soundBtn.addEventListener('click', () => {
+soundEnabled = !soundEnabled;
+if (soundEnabled) {
+soundIcon.className = "fas fa-volume-up";
+soundBtn.style.color = "#ff007f";
+soundBtn.style.borderColor = "#ff007f";
+} else {
+soundIcon.className = "fas fa-volume-mute";
+soundBtn.style.color = "#00ffff";
+soundBtn.style.borderColor = "#00ffff";
+}
+});
+function playClickSound() {
+if (!soundEnabled) return;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.1);
+gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime + 0.1);
+}
+document.addEventListener('click', (e) => {
+playClickSound();
+if(e.target.closest('.right-panel') && (e.target.tagName === 'A' || e.target.tagName === 'BUTTON')) return;
+const spark = document.createElement('div');
+spark.classList.add('click-spark');
+spark.style.left = ${e.pageX}px;
+spark.style.top = ${e.pageY}px;
+document.body.appendChild(spark);
+setTimeout(() => { spark.remove(); }, 500);
+});
+const canvas = document.getElementById('matrix-canvas');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-=";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const rainDrops = Array.from({ length: columns }).fill(1);
+function drawMatrix() {
+ctx.fillStyle = 'rgba(5, 5, 8, 0.05)';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillStyle = '#ff007f';
+ctx.font = fontSize + 'px monospace';
+for (let i = 0; i < rainDrops.length; i++) {
+const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+if(Math.random() > 0.9) ctx.fillStyle = '#00ffff';
+else ctx.fillStyle = '#ff007f';
+ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+rainDrops[i] = 0;
+}
+rainDrops[i]++;
+}
+}
+setInterval(drawMatrix, 33);
+const terminalText = document.getElementById('terminal-text');
+const lines = [
+"mexo@core:~$ ./init_session.sh",
+"[+] Bypassing secure firewall... OK",
+"[+] Scanning networks... DONE",
+"[+] Core status: Active & Secured",
+"mexo@core:~$ _"
+];
+let lineIdx = 0;
+let charIdx = 0;
+function typeTerminal() {
+if (lineIdx < lines.length) {
+let currentLine = lines[lineIdx];
+if (charIdx === 0) {
+const p = document.createElement('p');
+p.id = "t-line-" + lineIdx;
+if(currentLine.includes('[+]')) p.style.color = '#00ffff';
+terminalText.appendChild(p);
+}
+const pLine = document.getElementById("t-line-" + lineIdx);
+if (currentLine === "mexo@core:~$ _") {
+pLine.innerHTML = "mexo@core:~$ ";
+return;
+}
+pLine.innerHTML = currentLine.substring(0, charIdx + 1);
+charIdx++;
+if (charIdx < currentLine.length) {
+setTimeout(typeTerminal, 30);
+} else {
+lineIdx++;
+charIdx = 0;
+setTimeout(typeTerminal, 400);
+}
+}
+}
+setTimeout(typeTerminal, 1000);
+
+
+
