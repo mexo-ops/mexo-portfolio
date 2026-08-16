@@ -20,38 +20,39 @@
             color: #fff;
         }
 
-        /* Анимированный фон */
-        .background {
+        /* Анимированная Матрица на Canvas */
+        #matrix-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            overflow: hidden;
             z-index: 1;
-            background: #000;
         }
 
-        .background img {
-            position: absolute;
+        /* Canvas для неонового шлейфа курсора и эффектов клика */
+        #cursor-fx-canvas {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
-            animation: background-animation 12s ease-in-out infinite alternate;
-            filter: brightness(0.55);
+            z-index: 998; /* Поверх интерфейса, но под CRT-фильтром */
+            pointer-events: none; /* Пропускает клики сквозь себя */
         }
 
-        @keyframes background-animation {
-            0% {
-                transform: scale(1);
-            }
-
-            100% {
-                transform: scale(1.08);
-            }
+        /* Эффект старого ЭЛТ-монитора на весь экран */
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.05));
+            background-size: 100% 4px, 6px 100%;
+            z-index: 999;
+            pointer-events: none;
         }
 
         .main-wrapper {
@@ -64,8 +65,8 @@
             flex-direction: column;
             align-items: center;
             gap: 20px;
-            width: 90%;
-            max-width: 650px;
+            width: 95%;
+            max-width: 700px;
         }
 
         .nickname {
@@ -74,8 +75,9 @@
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 0.5rem;
-            text-shadow: 0 0 5px #fff, 0 0 15px #f00, 0 0 30px #f00;
-            animation: pulse-red 2s infinite alternate;
+            text-shadow: 0 0 5px #fff, 0 0 15px #fff, 0 0 30px #fff;
+            animation: pulse-white 2s infinite alternate;
+            user-select: none;
         }
 
         .subtitle {
@@ -86,6 +88,29 @@
             margin-bottom: 15px;
             opacity: 0.9;
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            user-select: none;
+        }
+
+        /* Кнопка управления звуком */
+        .audio-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 8px 15px;
+            font-family: inherit;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 0.85rem;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        .audio-toggle:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 15px #fff;
         }
 
         .nav-menu {
@@ -93,7 +118,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 15px;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
         }
 
         .nav-btn {
@@ -110,22 +135,23 @@
         }
 
         .nav-btn:hover {
-            background: #f00;
-            color: #fff;
-            border-color: #f00;
-            box-shadow: 0 0 25px #f00, 0 0 10px #fff;
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+            box-shadow: 0 0 25px #fff, 0 0 10px #000;
             transform: translateY(-2px);
         }
 
         .terminal-box {
             width: 100%;
-            background: rgba(10, 0, 0, 0.9);
+            background: rgba(10, 10, 10, 0.93);
             border: 1px solid #fff;
             border-radius: 4px;
             padding: 20px;
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.35), inset 0 0 10px rgba(255, 0, 0, 0.1);
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05);
             display: none;
             animation: terminal-glow 4s infinite alternate;
+            position: relative;
         }
 
         .terminal-header {
@@ -136,90 +162,126 @@
             margin-bottom: 15px;
             font-size: 0.8rem;
             opacity: 0.7;
+            user-select: none;
+        }
+
+        .terminal-body {
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* Кастомный хакерский скроллбар */
+        .terminal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-body::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        .terminal-body::-webkit-scrollbar-thumb {
+            background: #fff;
+            border-radius: 3px;
         }
 
         .terminal-content {
             font-size: 1rem;
-            line-height: 1.5;
+            line-height: 1.6;
             white-space: pre-line;
-            min-height: 100px;
         }
 
         .terminal-content a {
-            color: #f00;
+            color: #fff;
             text-decoration: underline;
             font-weight: bold;
             cursor: pointer;
-            text-shadow: 0 0 3px rgba(255, 0, 0, 0.5);
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
             transition: color 0.3s;
         }
 
         .terminal-content a:hover {
+            color: #aaa;
+            text-shadow: 0 0 8px #aaa;
+        }
+
+        /* Командная строка ввода */
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 1rem;
             color: #fff;
-            text-shadow: 0 0 8px #fff;
+        }
+
+        .input-line span {
+            margin-right: 8px;
+            user-select: none;
+        }
+
+        .terminal-input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            flex: 1;
+            caret-color: transparent;
         }
 
         .cursor {
             display: inline-block;
             width: 8px;
             height: 15px;
-            background-color: #f00;
-            margin-left: 4px;
+            background-color: #fff;
             animation: blink 0.8s infinite;
             vertical-align: middle;
-            box-shadow: 0 0 5px #f00;
+            box-shadow: 0 0 5px #fff;
         }
 
-        @keyframes pulse-red {
+        @keyframes pulse-white {
             0% { 
                 transform: scale(1); 
-                text-shadow: 0 0 5px #fff, 0 0 10px #f00, 0 0 20px #f00; 
+                text-shadow: 0 0 5px #fff, 0 0 15px #fff, 0 0 30px #fff; 
             }
             100% { 
                 transform: scale(1.02); 
-                text-shadow: 0 0 10px #fff, 0 0 25px #f00, 0 0 45px #f00, 0 0 60px #f00; 
+                text-shadow: 0 0 12px #fff, 0 0 30px #fff, 0 0 55px #fff; 
             }
         }
 
         @keyframes terminal-glow {
             0% { 
-                border-color: #fff; 
-                box-shadow: 0 0 20px rgba(255, 0, 0, 0.3); 
+                border-color: #aaa; 
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.15); 
             }
-
             100% { 
-                border-color: #f00; 
-                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); 
+                border-color: #fff; 
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.35); 
             }
         }
 
         @keyframes blink {
-            0%, 100% { 
-                opacity: 0; 
-            }
-
-            50% { 
-                opacity: 1; 
-            }
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Фон с твоей картинкой -->
-    <div class="background">
-        <img src="image_1786905058782.JPEG" alt="">
-    </div>
+    <canvas id="matrix-bg"></canvas>
+    <canvas id="cursor-fx-canvas"></canvas>
+
+    <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()">SOUND: OFF</button>
 
     <div class="main-wrapper">
         <div class="nickname">mexo</div>
         <div class="subtitle">Cybersecurity Core</div>
 
         <div class="nav-menu">
-            <button class="nav-btn" onclick="typeWriter('about')">Обо мне</button>
-            <button class="nav-btn" onclick="typeWriter('projects')">Проекты</button>
-            <button class="nav-btn" onclick="typeWriter('skills')">Навыки</button>
-            <button class="nav-btn" onclick="typeWriter('contacts')">Контакты</button>
+            <button class="nav-btn" onclick="triggerTab('about')">Обо мне</button>
+            <button class="nav-btn" onclick="triggerTab('projects')">Проекты</button>
+            <button class="nav-btn" onclick="triggerTab('skills')">Навыки</button>
+            <button class="nav-btn" onclick="triggerTab('contacts')">Контакты</button>
         </div>
 
         <div class="terminal-box" id="terminal">
@@ -227,59 +289,282 @@
                 <span id="terminal-title">status: ready</span>
                 <span>mexo_os v1.0.8</span>
             </div>
-            <div class="terminal-content"><span id="content"></span><span class="cursor" id="cursor"></span></div>
+            <div class="terminal-body" id="terminalBody">
+                <div class="terminal-content" id="content"></div>
+                <div class="input-line">
+                    <span>guest@mexo_os:~$</span>
+                    <input type="text" class="terminal-input" id="termInput" autocomplete="off" autofocus>
+                    <span class="cursor" id="cursor"></span>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
         const data = {
-            about: `[+] Инициализация модуля: ОБО МНЕ\n\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
-            projects: `[+] Просмотр директории: /projects\n\n> Разбор комнат на платформах Hack The Box & TryHackMe.\n> Разработка скриптов автоматизации для сканирования портов.\n> Проведение учебных тестов на проникновение (Pentest).`,
-            skills: `[+] Сканирование навыков:\n\n- Тестирование Web-приложений (OWASP Top 10)\n- Сетевая безопасность и анализ трафика (Wireshark)\n- Работа с Linux системами (Kali Linux, Parrot)\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
-            contacts: `[+] Канал связи открыт:\n\nTelegram: <a href="https://t.me" target="_blank">@shumator</a>\nGitHub: <a href="mexo-ops/https://github.com" target="_blank">://github.com</a>\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
+            about: `[+] Инициализация модуля: ОБО МНЕ\\n\\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
+            projects: `[+] Просмотр директории: /projects\\n\\n> Разбор комнат на платформах Hack The Box & TryHackMe.\\n> Разработка скриптов автоматизации для сканирования портов.\\n> Проведение учебных тестов на проникновение (Pentest).`,
+            skills: `[+] Сканирование навыков:\\n\\n- Тестирование Web-приложений (OWASP Top 10)\\n- Сетевая безопасность и анализ трафика (Wireshark)\\n- Работа с Linux системами (Kali Linux, Parrot)\\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
+            contacts: `[+] Канал связи открыт:\\n\\nTelegram: <a href="https://t.me/shumator" target="_blank">@shumator</a>\\nGitHub: <a href="https://github.com/mexo-ops" target="_blank">://github.com/mexo-ops</a>\\n\\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
         };
 
         let timer = null;
+        let audioEnabled = false;
+        let audioCtx = null;
 
-        function typeWriter(key) {
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playBeep(freq, duration, type="sine", vol=0.1) {
+            if (!audioEnabled) return;
+            initAudio();
+            try {
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('audioToggle');
+            if(audioEnabled) {
+                btn.innerText = "SOUND: ON";
+                btn.style.borderColor = "#0f0";
+                btn.style.color = "#0f0";
+                btn.style.boxShadow = "0 0 15px #0f0";
+                playBeep(600, 0.15, "square", 0.15);
+            } else {
+                btn.innerText = "SOUND: OFF";
+                btn.style.borderColor = "#fff";
+                btn.style.color = "#fff";
+                btn.style.boxShadow = "0 0 10px rgba(255,255,255,0.2)";
+            }
+            document.getElementById('termInput').focus();
+        }
+
+        function typeWriterEffect(text, onComplete) {
             if (timer) clearInterval(timer);
-
-            const terminal = document.getElementById('terminal');
-            const title = document.getElementById('terminal-title');
             const content = document.getElementById('content');
-            const cursor = document.getElementById('cursor');
-
-            terminal.style.display = 'block';
-            cursor.style.display = 'inline-block';
+            const title = document.getElementById('terminal-title');
             title.innerText = `status: outputting_data...`;
-            
-            const fullText = data[key];
-            content.innerHTML = '';
-            
             let index = 0;
-            let currentHTML = '';
+            let initialContent = content.innerHTML;
 
             timer = setInterval(() => {
-                if (index < fullText.length) {
-                    if (fullText.charAt(index) === '<') {
-                        let tagEnd = fullText.indexOf('>', index);
-
-                        if (tagEnd !== -1) {
-                            currentHTML += fullText.substring(index, tagEnd + 1);
-                            index = tagEnd + 1;
+                if (index < text.length) {
+                    if (text[index] === '<') {
+                        let closingTagIndex = text.indexOf('>', index);
+                        if (closingTagIndex !== -1) {
+                            content.innerHTML = initialContent + text.substring(0, closingTagIndex + 1);
+                            index = closingTagIndex + 1;
+                            playBeep(250, 0.05, "triangle", 0.08);
+                            document.getElementById('terminalBody').scrollTop = document.getElementById('terminalBody').scrollHeight;
                             return;
                         }
                     }
+                    if (text[index] === '\\n') {
+                        content.innerHTML = initialContent + text.substring(0, index) + '<br>';
+                    } else {
+                        content.innerHTML = initialContent + text.substring(0, index + 1).replace(/\\n/g, '<br>');
+                    }
                     
-                    currentHTML += fullText.charAt(index);
-                    content.innerHTML = currentHTML;
+                    if (Math.random() > 0.3) {
+                        playBeep(400 + Math.random() * 300, 0.03, "sine", 0.04);
+                    }
                     index++;
+                    document.getElementById('terminalBody').scrollTop = document.getElementById('terminalBody').scrollHeight;
                 } else {
                     clearInterval(timer);
-                    title.innerText = `status: done`;
+                    title.innerText = `status: completed`;
+                    playBeep(800, 0.1, "sine", 0.07);
+                    if (onComplete) onComplete();
                 }
-            }, 15);
+            }, 12);
         }
+
+        function triggerTab(key) {
+            document.getElementById('terminal').style.display = 'block';
+            playBeep(150, 0.1, "square", 0.1);
+            typeWriterEffect(`[STAGED] Запрос модуля: \${key.toUpperCase()}...\\n[OK] Соединение установлено.\\n` + data[key], () => {
+                document.getElementById('termInput').focus();
+            });
+        }
+
+        const inputField = document.getElementById('termInput');
+        inputField.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                const content = document.getElementById('content');
+                if (cmd === '') return;
+                
+                content.innerHTML += `<br><span style="color:#aaa;">guest@mexo_os:~$ \${this.value}</span><br>`;
+                this.value = '';
+                playBeep(300, 0.08, "square", 0.1);
+
+                setTimeout(() => {
+                    if (cmd === 'clear' || cmd === 'cls') {
+                        content.innerHTML = '';
+                        document.getElementById('terminal-title').innerText = `status: cleared`;
+                    } else if (cmd === 'help') {
+                        typeWriterEffect(`Доступные команды:\\n  about    - Обо мне\\n  projects - Проекты\\n  skills   - Навыки\\n  contacts - Контакты\\n  matrix   - Сменить цвет интерфейса\\n  clear    - Очистить экран`);
+                    } else if (data[cmd]) {
+                        typeWriterEffect(data[cmd]);
+                    } else if (cmd === 'matrix') {
+                        changeMatrixColor();
+                        typeWriterEffect(`[+] Конфигурация изменена: цвет схемы обновлен.`);
+                    } else if (cmd === 'sudo' || cmd.startsWith('sudo ')) {
+                        typeWriterEffect(`[!] Ошибка доступа: Пользователь не входит в группу sudoers. Инцидент задокументирован.`);
+                        playBeep(120, 0.3, "sawtooth", 0.15);
+                    } else {
+                        typeWriterEffect(`[-] Команда "\${cmd}" не найдена. Введите "help" для списка команд.`);
+                    }
+                }, 100);
+            } else if (e.key.length === 1) {
+                playBeep(500 + Math.random() * 200, 0.02, "sine", 0.05);
+            }
+        });
+
+        document.getElementById('terminal').addEventListener('click', () => inputField.focus());
+
+        // --- Логика матрицы (Стартовый цвет изменен на белый) ---
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = '0123456789ABCDEF-X_+=*@#%&';
+        const charArr = chars.split('');
+        const fontSize = 14;
+        let columns = canvas.width / fontSize;
+        let rainDrops = Array(Math.floor(columns)).fill(1);
+        
+        const fxColors = ['#ffffff', '#ff0000', '#00ff00', '#00c3ff', '#ee82ee'];
+        let currentColorIndex = 0;
+        let matrixColor = 'rgba(255, 255, 255, 0.45)'; // Белый цвет по умолчанию
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = matrixColor;
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = charArr[Math.floor(Math.random() * charArr.length)];
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) rainDrops[i] = 0;
+                rainDrops[i]++;
+            }
+        }
+
+        function changeMatrixColor() {
+            const colors = ['rgba(255, 255, 255, 0.45)', 'rgba(255, 0, 0, 0.45)', 'rgba(0, 255, 0, 0.45)', 'rgba(0, 195, 255, 0.45)', 'rgba(238, 130, 238, 0.45)'];
+            currentColorIndex = (currentColorIndex + 1) % colors.length;
+            matrixColor = colors[currentColorIndex];
+        }
+
+        setInterval(drawMatrix, 33);
+
+        // --- Интерактивные неоновые эффекты курсора (Шлейф + Клики) ---
+        const fxCanvas = document.getElementById('cursor-fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+
+        let mouse = { x: undefined, y: undefined };
+        let history = [];
+        const maxHistory = 12;
+        let ripples = [];
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            history.push({ x: mouse.x, y: mouse.y });
+            if (history.length > maxHistory) history.shift();
+        });
+
+        window.addEventListener('click', (e) => {
+            ripples.push({
+                x: e.clientX,
+                y: e.clientY,
+                radius: 2,
+                maxRadius: 45,
+                opacity: 1,
+                speed: 2.5
+            });
+        });
+
+        function animateFX() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+            let activeColor = fxColors[currentColorIndex];
+
+            if (history.length > 1) {
+                fxCtx.beginPath();
+                fxCtx.moveTo(history[0].x, history[0].y);
+                
+                for (let i = 1; i < history.length; i++) {
+                    fxCtx.lineTo(history[i].x, history[i].y);
+                }
+
+                fxCtx.strokeStyle = activeColor;
+                fxCtx.lineWidth = 2.5;
+                fxCtx.lineCap = 'round';
+                fxCtx.lineJoin = 'round';
+                
+                fxCtx.shadowBlur = 12;
+                fxCtx.shadowColor = activeColor;
+                fxCtx.stroke();
+                fxCtx.shadowBlur = 0;
+            }
+
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                let rip = ripples[i];
+                rip.radius += rip.speed;
+                rip.opacity -= 0.025;
+
+                if (rip.opacity <= 0 || rip.radius >= rip.maxRadius) {
+                    ripples.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.beginPath();
+                fxCtx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
+                fxCtx.strokeStyle = activeColor;
+                fxCtx.globalAlpha = rip.opacity;
+                fxCtx.lineWidth = 2;
+                
+                fxCtx.shadowBlur = 15;
+                fxCtx.shadowColor = activeColor;
+                fxCtx.stroke();
+                
+                fxCtx.shadowBlur = 0;
+                fxCtx.globalAlpha = 1;
+            }
+
+            requestAnimationFrame(animateFX);
+        }
+        
+        animateFX();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            columns = canvas.width / fontSize;
+            rainDrops = Array(Math.floor(columns)).fill(1);
+
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+            history = [];
+        });
     </script>
 </body>
 </html>
