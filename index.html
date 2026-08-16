@@ -15,43 +15,25 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
+            /* Фон: картинка с кошко-девочкой */
             background-color: #000;
+            background-image: url('https://yandex.ru/images/search?text=j%2Cjb+yf+gr+rjirf+ltdjxrf&rpt=simage&img_url=https%3A%2F%2Fget.wallhere.com%2Fphoto%2Fanime-girls-black-background-dark-background-simple-background-selective-coloring-cat-girl-cat-ears-cat-tail-stockings-2125311.jpg&from=tabbar&lr=136118'); /* <-- замените эту ссылку на свою картинку */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* опционально: чтобы фон не «ездил» при скролле (хотя у нас overflow:hidden) */
             font-family: 'Courier New', Courier, monospace;
-            color: #fff;
+            color: #0f0;
         }
 
-        /* Анимированный фон */
-        .background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 1;
-            background: #000;
-        }
-
-        .background img {
+        /* Canvas больше не нужен для фона, но оставляем, если хотите использовать его для чего-то ещё */
+        canvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
-            animation: background-animation 12s ease-in-out infinite alternate;
-            filter: brightness(0.55);
-        }
-
-        @keyframes background-animation {
-            0% {
-                transform: scale(1);
-            }
-
-            100% {
-                transform: scale(1.08);
-            }
+            z-index: 1;
+            pointer-events: none; /* чтобы не мешал кликам */
         }
 
         .main-wrapper {
@@ -74,18 +56,18 @@
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 0.5rem;
-            text-shadow: 0 0 5px #fff, 0 0 15px #f00, 0 0 30px #f00;
-            animation: pulse-red 2s infinite alternate;
+            text-shadow: 0 0 5px #fff, 0 0 10px #0f0, 0 0 20px #0f0;
+            animation: pulse 2s infinite alternate;
         }
 
         .subtitle {
-            color: #fff;
+            color: #0f0;
             font-size: 1.2rem;
             letter-spacing: 3px;
             text-transform: uppercase;
             margin-bottom: 15px;
-            opacity: 0.9;
-            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
         }
 
         .nav-menu {
@@ -97,41 +79,39 @@
         }
 
         .nav-btn {
-            background: rgba(20, 20, 20, 0.8);
-            color: #fff;
-            border: 1px solid #fff;
+            background: rgba(0, 20, 0, 0.7);
+            color: #0f0;
+            border: 1px solid #0f0;
             padding: 12px 24px;
             font-family: 'Courier New', Courier, monospace;
             font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
         }
 
         .nav-btn:hover {
-            background: #f00;
-            color: #fff;
-            border-color: #f00;
-            box-shadow: 0 0 25px #f00, 0 0 10px #fff;
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
             transform: translateY(-2px);
         }
 
         .terminal-box {
             width: 100%;
-            background: rgba(10, 0, 0, 0.9);
-            border: 1px solid #fff;
+            background: rgba(0, 5, 0, 0.9);
+            border: 1px solid #0f0;
             border-radius: 4px;
             padding: 20px;
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.35), inset 0 0 10px rgba(255, 0, 0, 0.1);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
             display: none;
-            animation: terminal-glow 4s infinite alternate;
         }
 
         .terminal-header {
             display: flex;
             justify-content: space-between;
-            border-bottom: 1px dashed #fff;
+            border-bottom: 1px dashed #0f0;
             padding-bottom: 8px;
             margin-bottom: 15px;
             font-size: 0.8rem;
@@ -146,70 +126,42 @@
         }
 
         .terminal-content a {
-            color: #f00;
+            color: #fff;
             text-decoration: underline;
             font-weight: bold;
             cursor: pointer;
-            text-shadow: 0 0 3px rgba(255, 0, 0, 0.5);
-            transition: color 0.3s;
         }
 
         .terminal-content a:hover {
-            color: #fff;
-            text-shadow: 0 0 8px #fff;
+            color: #0f0;
+            text-shadow: 0 0 5px #0f0;
         }
 
         .cursor {
             display: inline-block;
             width: 8px;
             height: 15px;
-            background-color: #f00;
+            background-color: #0f0;
             margin-left: 4px;
             animation: blink 0.8s infinite;
             vertical-align: middle;
-            box-shadow: 0 0 5px #f00;
         }
 
-        @keyframes pulse-red {
-            0% { 
-                transform: scale(1); 
-                text-shadow: 0 0 5px #fff, 0 0 10px #f00, 0 0 20px #f00; 
-            }
-            100% { 
-                transform: scale(1.02); 
-                text-shadow: 0 0 10px #fff, 0 0 25px #f00, 0 0 45px #f00, 0 0 60px #f00; 
-            }
-        }
-
-        @keyframes terminal-glow {
-            0% { 
-                border-color: #fff; 
-                box-shadow: 0 0 20px rgba(255, 0, 0, 0.3); 
-            }
-
-            100% { 
-                border-color: #f00; 
-                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); 
-            }
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 5px #fff, 0 0 10px #0f0; }
+            100% { transform: scale(1.02); text-shadow: 0 0 8px #fff, 0 0 20px #0f0, 0 0 35px #0f0; }
         }
 
         @keyframes blink {
-            0%, 100% { 
-                opacity: 0; 
-            }
-
-            50% { 
-                opacity: 1; 
-            }
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Фон с твоей картинкой -->
-    <div class="background">
-        <img src="image_1786905058782.JPEG" alt="">
-    </div>
+    <!-- Canvas теперь не рисует матрицу, но можно оставить пустым или использовать для других эффектов -->
+    <canvas id="matrix"></canvas>
 
     <div class="main-wrapper">
         <div class="nickname">mexo</div>
@@ -225,18 +177,38 @@
         <div class="terminal-box" id="terminal">
             <div class="terminal-header">
                 <span id="terminal-title">status: ready</span>
-                <span>mexo_os v1.0.8</span>
+                <span>mexo_os v1.0.7</span>
             </div>
             <div class="terminal-content"><span id="content"></span><span class="cursor" id="cursor"></span></div>
         </div>
     </div>
 
     <script>
+        // Здесь больше нет отрисовки матрицы.
+        // Если позже понадобится вернуть какие-то эффекты поверх картинки — можно использовать canvas снова.
+
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Опционально: если хотите поверх картинки добавить лёгкий полупрозрачный слой, чтобы текст читался лучше
+        function drawOverlay() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        drawOverlay();
+
         const data = {
             about: `[+] Инициализация модуля: ОБО МНЕ\n\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
             projects: `[+] Просмотр директории: /projects\n\n> Разбор комнат на платформах Hack The Box & TryHackMe.\n> Разработка скриптов автоматизации для сканирования портов.\n> Проведение учебных тестов на проникновение (Pentest).`,
             skills: `[+] Сканирование навыков:\n\n- Тестирование Web-приложений (OWASP Top 10)\n- Сетевая безопасность и анализ трафика (Wireshark)\n- Работа с Linux системами (Kali Linux, Parrot)\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
-            contacts: `[+] Канал связи открыт:\n\nTelegram: <a href="https://t.me" target="_blank">@shumator</a>\nGitHub: <a href="mexo-ops/https://github.com" target="_blank">://github.com</a>\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
+            contacts: `[+] Канал связи открыт:\n\nTelegram: <a href="https://t.me" target="_blank">@shumator</a>\nGitHub: <a href="https://mexo-ops://github.com" target="_blank">://github.com</a>\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
         };
 
         let timer = null;
@@ -263,7 +235,6 @@
                 if (index < fullText.length) {
                     if (fullText.charAt(index) === '<') {
                         let tagEnd = fullText.indexOf('>', index);
-
                         if (tagEnd !== -1) {
                             currentHTML += fullText.substring(index, tagEnd + 1);
                             index = tagEnd + 1;
@@ -283,3 +254,4 @@
     </script>
 </body>
 </html>
+
