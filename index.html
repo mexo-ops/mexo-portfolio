@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mexo | Cybersecurity Core</title>
     <style>
-        /* Сброс базовых отступов */
         * {
             margin: 0;
             padding: 0;
@@ -21,7 +20,6 @@
             color: #0f0;
         }
 
-        /* Анимированный фон Матрицы */
         canvas {
             position: absolute;
             top: 0;
@@ -31,7 +29,6 @@
             z-index: 1;
         }
 
-        /* Главный контейнер по центру */
         .main-wrapper {
             position: absolute;
             top: 50%;
@@ -46,7 +43,6 @@
             max-width: 650px;
         }
 
-        /* Стилизация никнейма mexo */
         .nickname {
             font-size: 5rem;
             font-weight: bold;
@@ -57,7 +53,6 @@
             animation: pulse 2s infinite alternate;
         }
 
-        /* Подзаголовок */
         .subtitle {
             color: #0f0;
             font-size: 1.2rem;
@@ -68,7 +63,6 @@
             text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
         }
 
-        /* Контейнер меню */
         .nav-menu {
             display: flex;
             flex-wrap: wrap;
@@ -77,7 +71,6 @@
             margin-bottom: 20px;
         }
 
-        /* Хакерские кнопки */
         .nav-btn {
             background: rgba(0, 20, 0, 0.7);
             color: #0f0;
@@ -98,7 +91,6 @@
             transform: translateY(-2px);
         }
 
-        /* Хакерский терминал для вывода данных */
         .terminal-box {
             width: 100%;
             background: rgba(0, 5, 0, 0.9);
@@ -106,7 +98,7 @@
             border-radius: 4px;
             padding: 20px;
             box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
-            display: none; /* Скрыт по умолчанию, пока не нажата кнопка */
+            display: none;
         }
 
         .terminal-header {
@@ -126,7 +118,19 @@
             min-height: 100px;
         }
 
-        /* Каретка (курсор) для эффекта печати */
+        /* Стилизация активных ссылок в терминале */
+        .terminal-content a {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .terminal-content a:hover {
+            color: #0f0;
+            text-shadow: 0 0 5px #0f0;
+        }
+
         .cursor {
             display: inline-block;
             width: 8px;
@@ -137,7 +141,6 @@
             vertical-align: middle;
         }
 
-        /* Анимации */
         @keyframes pulse {
             0% { transform: scale(1); text-shadow: 0 0 5px #fff, 0 0 10px #0f0; }
             100% { transform: scale(1.02); text-shadow: 0 0 8px #fff, 0 0 20px #0f0, 0 0 35px #0f0; }
@@ -151,15 +154,12 @@
 </head>
 <body>
 
-    <!-- Холст для фонового кода -->
     <canvas id="matrix"></canvas>
 
-    <!-- Основной интерфейс страницы -->
     <div class="main-wrapper">
         <div class="nickname">mexo</div>
         <div class="subtitle">Cybersecurity Core</div>
 
-        <!-- Меню навигации на русском -->
         <div class="nav-menu">
             <button class="nav-btn" onclick="typeWriter('about')">Обо мне</button>
             <button class="nav-btn" onclick="typeWriter('projects')">Проекты</button>
@@ -167,18 +167,16 @@
             <button class="nav-btn" onclick="typeWriter('contacts')">Контакты</button>
         </div>
 
-        <!-- Окно вывода логов -->
         <div class="terminal-box" id="terminal">
             <div class="terminal-header">
                 <span id="terminal-title">status: ready</span>
-                <span>mexo_os v1.0.5</span>
+                <span>mexo_os v1.0.7</span>
             </div>
             <div class="terminal-content"><span id="content"></span><span class="cursor" id="cursor"></span></div>
         </div>
     </div>
 
     <script>
-        // === ЛОГИКА ЭФФЕКТА МАТРИЦЫ ===
         const canvas = document.getElementById('matrix');
         const ctx = canvas.getContext('2d');
 
@@ -225,20 +223,17 @@
         }
         setInterval(draw, 33);
 
-
-        // === ДАННЫЕ ДЛЯ КНОПОК ===
         const data = {
             about: `[+] Инициализация модуля: ОБО МНЕ\n\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
             projects: `[+] Просмотр директории: /projects\n\n> Разбор комнат на платформах Hack The Box & TryHackMe.\n> Разработка скриптов автоматизации для сканирования портов.\n> Проведение учебных тестов на проникновение (Pentest).`,
             skills: `[+] Сканирование навыков:\n\n- Тестирование Web-приложений (OWASP Top 10)\n- Сетевая безопасность и анализ трафика (Wireshark)\n- Работа с Linux системами (Kali Linux, Parrot)\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
-            contacts: `[+] Канал связи открыт:\n\nTelegram: @ваш_ник\nGitHub: ://github.com\nEmail: mexo_sec@proton.me\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
+            // Здесь мы используем HTML-теги для создания настоящих ссылок
+            contacts: `[+] Канал связи открыт:\n\nTelegram: <a href="https://t.me" target="_blank">@shumator</a>\nGitHub: <a href="https://github.com" target="_blank">://github.com</a>\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
         };
 
-        // === ИНТЕРАКТИВНЫЙ ЭФФЕКТ ПЕЧАТИ ТЕКСТА (Typewriter) ===
         let timer = null;
 
         function typeWriter(key) {
-            // Сбрасываем предыдущую печать, если пользователь нажал другую кнопку
             if (timer) clearInterval(timer);
 
             const terminal = document.getElementById('terminal');
@@ -251,13 +246,25 @@
             title.innerText = `status: outputting_data...`;
             
             const fullText = data[key];
-            content.innerText = '';
+            content.innerHTML = ''; // Очищаем через innerHTML для поддержки тегов
+            
             let index = 0;
+            let currentHTML = '';
 
-            // Скорость печати: один символ каждые 15 миллисекунд
             timer = setInterval(() => {
                 if (index < fullText.length) {
-                    content.innerText += fullText.charAt(index);
+                    // Если встречаем тег ссылки, печатаем его целиком сразу, чтобы не ломать верстку в процессе
+                    if (fullText.charAt(index) === '<') {
+                        let tagEnd = fullText.indexOf('>', index);
+                        if (tagEnd !== -1) {
+                            currentHTML += fullText.substring(index, tagEnd + 1);
+                            index = tagEnd + 1;
+                            return;
+                        }
+                    }
+                    
+                    currentHTML += fullText.charAt(index);
+                    content.innerHTML = currentHTML;
                     index++;
                 } else {
                     clearInterval(timer);
@@ -268,4 +275,3 @@
     </script>
 </body>
 </html>
-
