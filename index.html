@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,186 +5,267 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mexo | Cybersecurity Core</title>
     <style>
+        /* Сброс базовых отступов */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Courier New', Courier, monospace;
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
             background-color: #000;
+            font-family: 'Courier New', Courier, monospace;
             color: #0f0;
-            overflow-x: hidden;
-            min-height: 100vh;
         }
 
+        /* Анимированный фон Матрицы */
         canvas {
-            display: block;
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 1;
         }
 
-        .overlay {
-            position: relative;
+        /* Главный контейнер по центру */
+        .main-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             z-index: 2;
-            height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            text-align: center;
+            gap: 20px;
+            width: 90%;
+            max-width: 650px;
         }
 
-        h1.nickname {
-            font-size: clamp(3rem, 10vw, 6rem);
-            text-transform: uppercase;
+        /* Стилизация никнейма mexo */
+        .nickname {
+            font-size: 5rem;
+            font-weight: bold;
             color: #fff;
-            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #0f0;
-            letter-spacing: 10px;
-            animation: pulse 2s infinite;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.5rem;
+            text-shadow: 0 0 5px #fff, 0 0 10px #0f0, 0 0 20px #0f0;
+            animation: pulse 2s infinite alternate;
         }
 
-        @keyframes pulse {
-            0% { text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #0f0; }
-            50% { text-shadow: 0 0 15px #0f0, 0 0 30px #0f0, 0 0 50px #0f0; }
-            100% { text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 40px #0f0; }
-        }
-
-        h2.subtitle {
-            font-size: 1.5rem;
+        /* Подзаголовок */
+        .subtitle {
             color: #0f0;
-            letter-spacing: 4px;
-            margin-bottom: 3rem;
-            position: relative;
-            z-index: 3;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
         }
 
-        .nav-container {
+        /* Контейнер меню */
+        .nav-menu {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 15px;
-            margin-bottom: 4rem;
-            position: relative;
-            z-index: 3;
+            margin-bottom: 20px;
         }
 
-        button.hacker-btn {
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #0f0;
+        /* Хакерские кнопки */
+        .nav-btn {
+            background: rgba(0, 20, 0, 0.7);
             color: #0f0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1rem;
+            border: 1px solid #0f0;
             padding: 12px 24px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
         }
 
-        button.hacker-btn:hover {
+        .nav-btn:hover {
             background: #0f0;
             color: #000;
-            box-shadow: 0 0 15px #0f0;
+            box-shadow: 0 0 20px #0f0;
+            transform: translateY(-2px);
         }
 
-        .terminal-window {
-            width: 80%;
-            max-width: 900px;
-            border: 1px solid #444;
-            background: #050505;
-            position: relative;
-            display: none; /* скрыто по умолчанию */
-            animation: fadeIn 0.5s ease;
-            position: relative;
-            z-index: 3;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Хакерский терминал для вывода данных */
+        .terminal-box {
+            width: 100%;
+            background: rgba(0, 5, 0, 0.9);
+            border: 1px solid #0f0;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
+            display: none; /* Скрыт по умолчанию, пока не нажата кнопка */
         }
 
         .terminal-header {
-            background: #222;
-            color: #0f0;
-            padding: 6px 12px;
             display: flex;
             justify-content: space-between;
+            border-bottom: 1px dashed #0f0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
             font-size: 0.8rem;
-            border-bottom: 1px solid #444;
+            opacity: 0.7;
         }
 
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background: #f00;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 6px;
+        .terminal-content {
+            font-size: 1rem;
+            line-height: 1.5;
+            white-space: pre-line;
+            min-height: 100px;
         }
 
-        .terminal-body {
-            padding: 20px;
-            font-size: 0.9rem;
-            line-height: 1.4;
-            white-space: pre-wrap;
-            color: #0f0;
-            position: relative;
-        }
-
+        /* Каретка (курсор) для эффекта печати */
         .cursor {
             display: inline-block;
-            width: 12px;
-            height: 16px;
-            background: #0f0;
-            vertical-align: middle;
+            width: 8px;
+            height: 15px;
+            background-color: #0f0;
             margin-left: 4px;
-            animation: blink 1s infinite;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 5px #fff, 0 0 10px #0f0; }
+            100% { transform: scale(1.02); text-shadow: 0 0 8px #fff, 0 0 20px #0f0, 0 0 35px #0f0; }
         }
 
         @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Холст для фонового кода -->
     <canvas id="matrix"></canvas>
 
-    <div class="overlay">
-        <h1 class="nickname">MEXO</h1>
-        <h2 class="subtitle">Cybersecurity Core</h2>
+    <!-- Основной интерфейс страницы -->
+    <div class="main-wrapper">
+        <div class="nickname">mexo</div>
+        <div class="subtitle">Cybersecurity Core</div>
 
-        <div class="nav-container">
-            <button class="hacker-btn" data-content="about">Обо мне</button>
-            <button class="hacker-btn" data-content="projects">Проекты</button>
-            <button class="hacker-btn" data-content="skills">Навыки</button>
-            <button class="hacker-btn" data-content="contacts">Контакты</button>
+        <!-- Меню навигации на русском -->
+        <div class="nav-menu">
+            <button class="nav-btn" onclick="typeWriter('about')">Обо мне</button>
+            <button class="nav-btn" onclick="typeWriter('projects')">Проекты</button>
+            <button class="nav-btn" onclick="typeWriter('skills')">Навыки</button>
+            <button class="nav-btn" onclick="typeWriter('contacts')">Контакты</button>
         </div>
 
-        <div class="terminal-window" id="terminal">
+        <!-- Окно вывода логов -->
+        <div class="terminal-box" id="terminal">
             <div class="terminal-header">
-                <span>STATUS: ACTIVE</span>
-                <span>OS: Kali Linux 2024.3 | Build: 7721</span>
+                <span id="terminal-title">status: ready</span>
+                <span>mexo_os v1.0.5</span>
             </div>
-            <div class="terminal-body" id="terminal-output">
-                <!-- Текст будет вставляться через JS -->
-            </div>
+            <div class="terminal-content"><span id="content"></span><span class="cursor" id="cursor"></span></div>
         </div>
     </div>
 
-<script>
-    // --- Matrix Digital Rain ---
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
+    <script>
+        // === ЛОГИКА ЭФФЕКТА МАТРИЦЫ ===
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
-    const katakana =
+        const katakana = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const alphabet = katakana.split('');
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        const rainDrops = [];
+
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = Math.random() * -100;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+                const x = i * fontSize;
+                const y = rainDrops[i] * fontSize;
+
+                if (Math.random() > 0.98) {
+                    ctx.fillStyle = '#fff';
+                } else {
+                    ctx.fillStyle = '#0F0';
+                }
+
+                ctx.fillText(text, x, y);
+
+                if (y > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+
+
+        // === ДАННЫЕ ДЛЯ КНОПОК ===
+        const data = {
+            about: `[+] Инициализация модуля: ОБО МНЕ\n\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
+            projects: `[+] Просмотр директории: /projects\n\n> Разбор комнат на платформах Hack The Box & TryHackMe.\n> Разработка скриптов автоматизации для сканирования портов.\n> Проведение учебных тестов на проникновение (Pentest).`,
+            skills: `[+] Сканирование навыков:\n\n- Тестирование Web-приложений (OWASP Top 10)\n- Сетевая безопасность и анализ трафика (Wireshark)\n- Работа с Linux системами (Kali Linux, Parrot)\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
+            contacts: `[+] Канал связи открыт:\n\nTelegram: @ваш_ник\nGitHub: ://github.com\nEmail: mexo_sec@proton.me\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
+        };
+
+        // === ИНТЕРАКТИВНЫЙ ЭФФЕКТ ПЕЧАТИ ТЕКСТА (Typewriter) ===
+        let timer = null;
+
+        function typeWriter(key) {
+            // Сбрасываем предыдущую печать, если пользователь нажал другую кнопку
+            if (timer) clearInterval(timer);
+
+            const terminal = document.getElementById('terminal');
+            const title = document.getElementById('terminal-title');
+            const content = document.getElementById('content');
+            const cursor = document.getElementById('cursor');
+
+            terminal.style.display = 'block';
+            cursor.style.display = 'inline-block';
+            title.innerText = `status: outputting_data...`;
+            
+            const fullText = data[key];
+            content.innerText = '';
+            let index = 0;
+
+            // Скорость печати: один символ каждые 15 миллисекунд
+            timer = setInterval(() => {
+                if (index < fullText.length) {
+                    content.innerText += fullText.charAt(index);
+                    index++;
+                } else {
+                    clearInterval(timer);
+                    title.innerText = `status: done`;
+                }
+            }, 15);
+        }
+    </script>
+</body>
+</html>
+
