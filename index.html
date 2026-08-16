@@ -1,277 +1,821 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mexo | Cybersecurity Core</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #000;
-            font-family: 'Courier New', Courier, monospace;
-            color: #0f0;
-        }
+<title>mexo | Cybersecurity Core</title>
 
-        canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
+<style>
 
-        .main-wrapper {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            width: 90%;
-            max-width: 650px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .nickname {
-            font-size: 5rem;
-            font-weight: bold;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 0.5rem;
-            text-shadow: 0 0 5px #fff, 0 0 10px #0f0, 0 0 20px #0f0;
-            animation: pulse 2s infinite alternate;
-        }
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #000;
+    font-family: "Courier New", monospace;
+    color: white;
+    overflow-x: hidden;
+}
 
-        .subtitle {
-            color: #0f0;
-            font-size: 1.2rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-            opacity: 0.8;
-            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
-        }
+/* ================= MATRIX ================= */
 
-        .nav-menu {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
+#matrix {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
 
-        .nav-btn {
-            background: rgba(0, 20, 0, 0.7);
-            color: #0f0;
-            border: 1px solid #0f0;
-            padding: 12px 24px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
-        }
+/* ================= MAIN ================= */
 
-        .nav-btn:hover {
-            background: #0f0;
-            color: #000;
-            box-shadow: 0 0 20px #0f0;
-            transform: translateY(-2px);
-        }
+.main-wrapper {
 
-        .terminal-box {
-            width: 100%;
-            background: rgba(0, 5, 0, 0.9);
-            border: 1px solid #0f0;
-            border-radius: 4px;
-            padding: 20px;
-            box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
-            display: none;
-        }
+    position: relative;
 
-        .terminal-header {
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px dashed #0f0;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-            font-size: 0.8rem;
-            opacity: 0.7;
-        }
+    z-index: 5;
 
-        .terminal-content {
-            font-size: 1rem;
-            line-height: 1.5;
-            white-space: pre-line;
-            min-height: 100px;
-        }
+    width: 92%;
+    max-width: 850px;
 
-        /* Стилизация активных ссылок в терминале */
-        .terminal-content a {
-            color: #fff;
-            text-decoration: underline;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    margin: 0 auto;
 
-        .terminal-content a:hover {
-            color: #0f0;
-            text-shadow: 0 0 5px #0f0;
-        }
+    min-height: 100vh;
 
-        .cursor {
-            display: inline-block;
-            width: 8px;
-            height: 15px;
-            background-color: #0f0;
-            margin-left: 4px;
-            animation: blink 0.8s infinite;
-            vertical-align: middle;
-        }
+    display: flex;
+    flex-direction: column;
 
-        @keyframes pulse {
-            0% { transform: scale(1); text-shadow: 0 0 5px #fff, 0 0 10px #0f0; }
-            100% { transform: scale(1.02); text-shadow: 0 0 8px #fff, 0 0 20px #0f0, 0 0 35px #0f0; }
-        }
+    justify-content: center;
+    align-items: center;
 
-        @keyframes blink {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 1; }
-        }
-    </style>
+    padding: 40px 0;
+}
+
+/* ================= LOGO ================= */
+
+.nickname {
+
+    font-size: clamp(55px, 12vw, 110px);
+
+    font-weight: bold;
+
+    letter-spacing: 12px;
+
+    text-transform: uppercase;
+
+    color: white;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #0f0,
+        0 0 30px #0f0,
+        0 0 60px #0f0;
+
+    animation: logoPulse 2.5s infinite alternate;
+
+    user-select: none;
+}
+
+@keyframes logoPulse {
+
+    from {
+        text-shadow:
+            0 0 5px white,
+            0 0 15px #0f0,
+            0 0 30px #0f0;
+    }
+
+    to {
+        text-shadow:
+            0 0 10px white,
+            0 0 25px #0f0,
+            0 0 50px #0f0,
+            0 0 80px #0f0;
+    }
+}
+
+/* ================= SUBTITLE ================= */
+
+.subtitle {
+
+    margin-top: 5px;
+
+    margin-bottom: 30px;
+
+    color: #0f0;
+
+    letter-spacing: 5px;
+
+    font-size: clamp(12px, 3vw, 18px);
+
+    text-shadow:
+        0 0 5px #0f0,
+        0 0 15px #0f0;
+
+    text-align: center;
+}
+
+/* ================= BUTTONS ================= */
+
+.nav-menu {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin-bottom: 25px;
+}
+
+.nav-btn {
+
+    position: relative;
+
+    min-width: 135px;
+
+    padding: 13px 20px;
+
+    background: rgba(0, 15, 0, 0.75);
+
+    color: #0f0;
+
+    border: 1px solid #0f0;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        .25s ease;
+
+    box-shadow:
+        0 0 5px rgba(0,255,0,.25);
+
+}
+
+.nav-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,255,0,.3),
+        transparent
+    );
+
+    transition: .5s;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.nav-btn:hover {
+
+    background: #0f0;
+
+    color: #000;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 10px #0f0,
+        0 0 25px #0f0,
+        0 0 50px rgba(0,255,0,.4);
+}
+
+.nav-btn:active {
+    transform: scale(.95);
+}
+
+/* ================= TERMINAL ================= */
+
+.terminal-box {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 270px;
+
+    padding: 18px;
+
+    display: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,20,0,.96),
+            rgba(0,5,0,.94)
+        );
+
+    border: 1px solid #0f0;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 15px rgba(0,255,0,.25),
+        0 0 40px rgba(0,255,0,.12),
+        inset 0 0 30px rgba(0,255,0,.05);
+
+}
+
+/* ================= MENU ANIMATION ================= */
+
+.terminal-box.open {
+
+    display: block;
+
+    animation:
+        terminalOpen .55s cubic-bezier(.2,.8,.2,1)
+        forwards;
+}
+
+@keyframes terminalOpen {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            scale(.92);
+
+        filter: blur(8px);
+    }
+
+    60% {
+
+        opacity: 1;
+
+        transform:
+            translateY(-5px)
+            scale(1.01);
+
+        filter: blur(0);
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+    }
+}
+
+/* ================= TERMINAL LINES ================= */
+
+.terminal-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(0,255,0,.025) 4px
+        );
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+/* ================= GIRL IMAGE ================= */
+
+.terminal-bg-gif {
+
+    position: absolute;
+
+    right: -5px;
+
+    bottom: -20px;
+
+    width: 270px;
+
+    max-height: 300px;
+
+    object-fit: contain;
+
+    opacity: .55;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 7px #0f0)
+        drop-shadow(0 0 18px rgba(0,255,0,.8));
+
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            black 35%,
+            black 100%
+        );
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            black 35%,
+            black 100%
+        );
+
+    transition:
+        opacity .4s,
+        transform .4s;
+}
+
+/* ================= IMAGE GLOW ================= */
+
+.terminal-box.image-active .terminal-bg-gif {
+
+    animation:
+        girlAppear .7s ease forwards;
+}
+
+@keyframes girlAppear {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateX(60px)
+            scale(.85);
+    }
+
+    100% {
+
+        opacity: .55;
+
+        transform:
+            translateX(0)
+            scale(1);
+    }
+}
+
+/* ================= TERMINAL HEADER ================= */
+
+.terminal-header {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 10px;
+
+    margin-bottom: 15px;
+
+    border-bottom:
+        1px dashed #0f0;
+
+    color: #0f0;
+
+    font-size: 12px;
+
+    text-shadow:
+        0 0 5px #0f0;
+}
+
+/* ================= TERMINAL CONTENT ================= */
+
+.terminal-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: 65%;
+
+    min-height: 160px;
+
+    color: white;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+
+    text-shadow:
+        0 0 4px rgba(255,255,255,.4);
+}
+
+.terminal-content a {
+
+    color: #0f0;
+
+    font-weight: bold;
+
+    text-decoration: underline;
+
+    text-shadow:
+        0 0 8px #0f0;
+}
+
+.terminal-content a:hover {
+
+    color: white;
+
+    text-shadow:
+        0 0 10px white;
+}
+
+/* ================= CURSOR ================= */
+
+.cursor {
+
+    display: inline-block;
+
+    width: 8px;
+
+    height: 16px;
+
+    margin-left: 4px;
+
+    vertical-align: middle;
+
+    background: #0f0;
+
+    box-shadow:
+        0 0 8px #0f0;
+
+    animation:
+        cursorBlink .8s infinite;
+}
+
+@keyframes cursorBlink {
+
+    0%,
+    45% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ================= CLOSE BUTTON ================= */
+
+.close-btn {
+
+    position: absolute;
+
+    right: 12px;
+
+    top: 40px;
+
+    z-index: 10;
+
+    width: 27px;
+
+    height: 27px;
+
+    border: 1px solid #0f0;
+
+    background: rgba(0,0,0,.7);
+
+    color: #0f0;
+
+    cursor: pointer;
+
+    font-family: monospace;
+
+    font-size: 16px;
+
+    transition: .2s;
+}
+
+.close-btn:hover {
+
+    background: #0f0;
+
+    color: #000;
+
+    box-shadow:
+        0 0 15px #0f0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 650px) {
+
+    .main-wrapper {
+        width: 94%;
+    }
+
+    .nickname {
+        letter-spacing: 6px;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+
+    .nav-btn {
+        min-width: 120px;
+        padding: 11px 12px;
+    }
+
+    .terminal-content {
+        width: 85%;
+        font-size: 13px;
+    }
+
+    .terminal-bg-gif {
+
+        width: 180px;
+
+        opacity: .3;
+
+        right: -15px;
+    }
+
+}
+
+</style>
 </head>
+
 <body>
 
-    <canvas id="matrix"></canvas>
+<!-- ================= MATRIX ================= -->
 
-    <div class="main-wrapper">
-        <div class="nickname">mexo</div>
-        <div class="subtitle">Cybersecurity Core</div>
+<canvas id="matrix"></canvas>
 
-        <div class="nav-menu">
-            <button class="nav-btn" onclick="typeWriter('about')">Обо мне</button>
-            <button class="nav-btn" onclick="typeWriter('projects')">Проекты</button>
-            <button class="nav-btn" onclick="typeWriter('skills')">Навыки</button>
-            <button class="nav-btn" onclick="typeWriter('contacts')">Контакты</button>
-        </div>
 
-        <div class="terminal-box" id="terminal">
-            <div class="terminal-header">
-                <span id="terminal-title">status: ready</span>
-                <span>mexo_os v1.0.7</span>
-            </div>
-            <div class="terminal-content"><span id="content"></span><span class="cursor" id="cursor"></span></div>
-        </div>
+<!-- ================= MAIN ================= -->
+
+<div class="main-wrapper">
+
+    <div class="nickname">
+        mexo
     </div>
 
-    <script>
-        const canvas = document.getElementById('matrix');
-        const ctx = canvas.getContext('2d');
+    <div class="subtitle">
+        CYBERSECURITY CORE
+    </div>
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+
+    <!-- ================= BUTTONS ================= -->
+
+    <div class="nav-menu">
+
+        <button
+            class="nav-btn"
+            onclick="openMenu('about')">
+            ОБО МНЕ
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="openMenu('projects')">
+            ПРОЕКТЫ
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="openMenu('skills')">
+            НАВЫКИ
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="openMenu('contacts')">
+            КОНТАКТЫ
+        </button>
+
+    </div>
+
+
+    <!-- ================= TERMINAL ================= -->
+
+    <div
+        class="terminal-box"
+        id="terminal">
+
+        <button
+            class="close-btn"
+            onclick="closeMenu()">
+            ×
+        </button>
+
+
+        <!-- КАРТИНКА -->
+
+        <img
+            id="bg-gif"
+            class="terminal-bg-gif"
+            src=""
+            alt="">
+
+
+        <!-- HEADER -->
+
+        <div class="terminal-header">
+
+            <span id="terminal-title">
+                status: ready
+            </span>
+
+            <span>
+                mexo_os v2.0.0
+            </span>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="terminal-content">
+
+            <span id="content"></span>
+
+            <span
+                class="cursor"
+                id="cursor">
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   MATRIX
+========================================================= */
+
+const canvas =
+    document.getElementById("matrix");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+let fontSize = 16;
+
+let columns;
+
+let rainDrops = [];
+
+
+function resizeCanvas() {
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+    columns =
+        Math.floor(
+            canvas.width / fontSize
+        );
+
+    rainDrops = [];
+
+    for (
+        let i = 0;
+        i < columns;
+        i++
+    ) {
+
+        rainDrops[i] =
+            Math.random() * -100;
+    }
+}
+
+
+resizeCanvas();
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+const chars =
+    "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ" +
+    "0123456789" +
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+    "$#@%&";
+
+
+function drawMatrix() {
+
+    ctx.fillStyle =
+        "rgba(0,0,0,0.055)";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.font =
+        fontSize + "px monospace";
+
+
+    for (
+        let i = 0;
+        i < rainDrops.length;
+        i++
+    ) {
+
+        const text =
+            chars[
+                Math.floor(
+                    Math.random() *
+                    chars.length
+                )
+            ];
+
+
+        const x =
+            i * fontSize;
+
+        const y =
+            rainDrops[i] *
+            fontSize;
+
+
+        if (
+            Math.random() > 0.985
+        ) {
+
+            ctx.fillStyle =
+                "#ffffff";
+
+        } else {
+
+            ctx.fillStyle =
+                "#00ff00";
         }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
 
-        const katakana = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const alphabet = katakana.split('');
-        const fontSize = 16;
-        let columns = canvas.width / fontSize;
-        const rainDrops = [];
 
-        for (let x = 0; x < columns; x++) {
-            rainDrops[x] = Math.random() * -100;
-        }
-
-        function draw() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < rainDrops.length; i++) {
-                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
-                const x = i * fontSize;
-                const y = rainDrops[i] * fontSize;
-
-                if (Math.random() > 0.98) {
-                    ctx.fillStyle = '#fff';
-                } else {
-                    ctx.fillStyle = '#0F0';
-                }
-
-                ctx.fillText(text, x, y);
-
-                if (y > canvas.height && Math.random() > 0.975) {
-                    rainDrops[i] = 0;
-                }
-                rainDrops[i]++;
-            }
-        }
-        setInterval(draw, 33);
-
-        const data = {
-            about: `[+] Инициализация модуля: ОБО МНЕ\n\nПриветствую. Я специалист по информационной безопасности. Занимаюсь исследованием уязвимостей, анализом защищенности систем и развитием навыков в сфере кибербезопасности. Стремлюсь сделать цифровой мир безопаснее.`,
-            projects: `[+] Просмотр директории: /projects\n\n> Разбор комнат на платформах Hack The Box & TryHackMe.\n> Разработка скриптов автоматизации для сканирования портов.\n> Проведение учебных тестов на проникновение (Pentest).`,
-            skills: `[+] Сканирование навыков:\n\n- Тестирование Web-приложений (OWASP Top 10)\n- Сетевая безопасность и анализ трафика (Wireshark)\n- Работа с Linux системами (Kali Linux, Parrot)\n- Базовый анализ вредоносного ПО (Malware Analysis)`,
-            // Здесь мы используем HTML-теги для создания настоящих ссылок
-            contacts: `[+] Канал связи открыт:\n\nTelegram: <a href="https://t.me" target="_blank">@shumator</a>\nGitHub: <a href="https://github.com" target="_blank">://github.com</a>\n\n[Внимание] Для конфиденциальной переписки запрашивайте PGP-ключ.`
-        };
-
-        let timer = null;
-
-        function typeWriter(key) {
-            if (timer) clearInterval(timer);
-
-            const terminal = document.getElementById('terminal');
-            const title = document.getElementById('terminal-title');
-            const content = document.getElementById('content');
-            const cursor = document.getElementById('cursor');
-
-            terminal.style.display = 'block';
-            cursor.style.display = 'inline-block';
-            title.innerText = `status: outputting_data...`;
-            
-            const fullText = data[key];
-            content.innerHTML = ''; // Очищаем через innerHTML для поддержки тегов
-            
-            let index = 0;
-            let currentHTML = '';
-
-            timer = setInterval(() => {
-                if (index < fullText.length) {
-                    // Если встречаем тег ссылки, печатаем его целиком сразу, чтобы не ломать верстку в процессе
-                    if (fullText.charAt(index) === '<') {
-                        let tagEnd = fullText.indexOf('>', index);
-                        if (tagEnd !== -1) {
-                            currentHTML += fullText.substring(index, tagEnd + 1);
-                            index = tagEnd + 1;
-                            return;
-                        }
-                    }
-                    
-                    currentHTML += fullText.charAt(index);
-                    content.innerHTML = currentHTML;
-                    index++;
-                } else {
-                    clearInterval(timer);
-                    title.innerText = `status: done`;
-                }
-            }, 15);
-        }
-    </script>
-</body>
-</html>
+        ctx.fillText(
+            text,
+            x,
+            y
+        );
+        
